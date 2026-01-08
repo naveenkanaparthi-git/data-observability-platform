@@ -1,0 +1,34 @@
+observability:
+  metadata_db:
+    host: localhost
+    port: 5432
+    database: observability
+    user: postgres
+    password: postgres
+  
+  great_expectations:
+    context_root_dir: ./great_expectations
+    
+  monitoring:
+    prometheus_url: http://localhost:9090
+    metrics_retention_days: 90
+    
+  alerting:
+    slack:
+      webhook_url: your-slack-webhook-url
+    email:
+      smtp_server: smtp.example.com
+      smtp_port: 587
+      from_email: alerts@example.com
+      to_emails:
+        - team@example.com
+      username: your-username
+      password: your-password
+    pagerduty:
+      integration_key: your-pagerduty-key
+      
+  sla:
+    freshness_threshold_minutes: 60
+    completeness_threshold: 0.95
+    latency_threshold_minutes: 30
+    availability_threshold: 0.99
